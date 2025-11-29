@@ -72,10 +72,27 @@ export default function HomePage() { // Renamed component
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const message = `*Nouvelle demande de réparation SmartFix.ci*
+    
+*Nom:* ${values.name}
+*Téléphone:* ${values.phone}
+*Quartier:* ${values.quartier}
+*Adresse:* ${values.address || "Non précisée"}
+*Type de réparation:* ${values.repairType}
+*Date:* ${values.date} à ${values.time}
+*Paiement:* ${values.payment}
+*Description:* ${values.description || "Aucune description"}
+
+Merci de confirmer ma commande.`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/2250714937484?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank');
+
     toast({
-      title: "Demande envoyée !",
-      description: "Nous vous contacterons rapidement pour confirmer le rendez-vous.",
+      title: "Redirection vers WhatsApp...",
+      description: "Veuillez envoyer le message pré-rempli pour confirmer votre rendez-vous.",
     });
   }
 
