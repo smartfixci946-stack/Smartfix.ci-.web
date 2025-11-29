@@ -56,8 +56,19 @@ const formSchema = z.object({
   }),
 });
 
+import { 
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 export default function HomePage() { // Renamed component
   const { toast } = useToast();
+  const [isChoiceOpen, setIsChoiceOpen] = useState(false);
+  const [formData, setFormData] = useState<z.infer<typeof formSchema> | null>(null);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -72,16 +83,23 @@ export default function HomePage() { // Renamed component
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    setFormData(values);
+    setIsChoiceOpen(true);
+  }
+
+  const handleWhatsApp = () => {
+    if (!formData) return;
+    
     const message = `*Nouvelle demande de réparation SmartFix.ci*
     
-*Nom:* ${values.name}
-*Téléphone:* ${values.phone}
-*Quartier:* ${values.quartier}
-*Adresse:* ${values.address || "Non précisée"}
-*Type de réparation:* ${values.repairType}
-*Date:* ${values.date} à ${values.time}
-*Paiement:* ${values.payment}
-*Description:* ${values.description || "Aucune description"}
+*Nom:* ${formData.name}
+*Téléphone:* ${formData.phone}
+*Quartier:* ${formData.quartier}
+*Adresse:* ${formData.address || "Non précisée"}
+*Type de réparation:* ${formData.repairType}
+*Date:* ${formData.date} à ${formData.time}
+*Paiement:* ${formData.payment}
+*Description:* ${formData.description || "Aucune description"}
 
 Merci de confirmer ma commande.`;
 
@@ -89,12 +107,39 @@ Merci de confirmer ma commande.`;
     const whatsappUrl = `https://wa.me/2250714937484?text=${encodedMessage}`;
     
     window.open(whatsappUrl, '_blank');
-
+    setIsChoiceOpen(false);
     toast({
       title: "Redirection vers WhatsApp...",
-      description: "Veuillez envoyer le message pré-rempli pour confirmer votre rendez-vous.",
+      description: "Veuillez envoyer le message pré-rempli.",
     });
-  }
+  };
+
+  const handleEmail = () => {
+    if (!formData) return;
+
+    const subject = `Nouvelle demande de réparation - ${formData.name}`;
+    const body = `Nouvelle demande de réparation SmartFix.ci
+    
+Nom: ${formData.name}
+Téléphone: ${formData.phone}
+Quartier: ${formData.quartier}
+Adresse: ${formData.address || "Non précisée"}
+Type de réparation: ${formData.repairType}
+Date: ${formData.date} à ${formData.time}
+Paiement: ${formData.payment}
+Description: ${formData.description || "Aucune description"}
+
+Merci de confirmer ma commande.`;
+
+    const mailtoUrl = `mailto:smartfixci946@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    window.open(mailtoUrl, '_blank');
+    setIsChoiceOpen(false);
+    toast({
+      title: "Ouverture de l'email...",
+      description: "Veuillez envoyer l'email pré-rempli.",
+    });
+  };
 
   const services = [
     {
@@ -538,6 +583,27 @@ Merci de confirmer ma commande.`;
           </div>
         </div>
       </footer>
+
+      <Dialog open={isChoiceOpen} onOpenChange={setIsChoiceOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Choisir le mode d'envoi</DialogTitle>
+            <DialogDescription>
+              Comment souhaitez-vous envoyer votre demande de rendez-vous ?
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-4 py-4">
+            <Button onClick={handleWhatsApp} className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white h-12 text-lg">
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Envoyer par WhatsApp
+            </Button>
+            <Button onClick={handleEmail} variant="outline" className="w-full h-12 text-lg border-slate-300">
+              <Mail className="mr-2 h-5 w-5" />
+              Envoyer par Email
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
