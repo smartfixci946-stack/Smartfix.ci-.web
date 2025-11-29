@@ -15,7 +15,8 @@ import {
   MapPin,
   Wrench,
   CheckCircle2,
-  Clock
+  Clock,
+  ShieldCheck
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -40,11 +41,35 @@ import { useToast } from "@/hooks/use-toast";
 import logoImage from "@assets/smartfix-logo.jpg";
 import founderImage from "@assets/founder-photo.jpg";
 
+import { 
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+const brands = ["iPhone", "Samsung", "Tecno", "Infinix", "Xiaomi", "Huawei", "Oppo", "Itel"];
+
+const iphoneModels = [
+  "iPhone 6 / 6 Plus",
+  "iPhone 7 / 7 Plus",
+  "iPhone 8 / 8 Plus",
+  "iPhone X / XR / XS / XS Max",
+  "iPhone 11 / 11 Pro / 11 Pro Max",
+  "iPhone 12 / 12 Pro / 12 Pro Max",
+  "iPhone 13 / 13 Pro / 13 Pro Max",
+  "iPhone 14 / 14 Pro / 14 Pro Max",
+  "iPhone 15 / 15 Pro / 15 Pro Max"
+];
+
 const formSchema = z.object({
   name: z.string().min(2, { message: "Le nom est requis" }),
   phone: z.string().min(10, { message: "Numéro de téléphone valide requis" }),
   address: z.string().optional(),
   quartier: z.string().min(2, { message: "Le quartier est requis" }),
+  brand: z.string({ required_error: "Veuillez choisir une marque" }),
+  model: z.string().optional(), // Made optional initially, but we can enforce it based on brand in UI or validation refinement
   repairType: z.enum(["screen", "battery", "audio", "microsoldering", "other"], {
     required_error: "Veuillez sélectionner un type de réparation",
   }),
@@ -56,15 +81,7 @@ const formSchema = z.object({
   }),
 });
 
-import { 
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-
-export default function HomePage() { // Renamed component
+export default function HomePage() {
   const { toast } = useToast();
   const [isChoiceOpen, setIsChoiceOpen] = useState(false);
   const [formData, setFormData] = useState<z.infer<typeof formSchema> | null>(null);
@@ -82,6 +99,8 @@ export default function HomePage() { // Renamed component
     },
   });
 
+  const selectedBrand = form.watch("brand");
+
   function onSubmit(values: z.infer<typeof formSchema>) {
     setFormData(values);
     setIsChoiceOpen(true);
@@ -96,6 +115,8 @@ export default function HomePage() { // Renamed component
 *Téléphone:* ${formData.phone}
 *Quartier:* ${formData.quartier}
 *Adresse:* ${formData.address || "Non précisée"}
+*Marque:* ${formData.brand}
+*Modèle:* ${formData.model || "Non précisé"}
 *Type de réparation:* ${formData.repairType}
 *Date:* ${formData.date} à ${formData.time}
 *Paiement:* ${formData.payment}
@@ -124,6 +145,8 @@ Nom: ${formData.name}
 Téléphone: ${formData.phone}
 Quartier: ${formData.quartier}
 Adresse: ${formData.address || "Non précisée"}
+Marque: ${formData.brand}
+Modèle: ${formData.model || "Non précisé"}
 Type de réparation: ${formData.repairType}
 Date: ${formData.date} à ${formData.time}
 Paiement: ${formData.payment}
@@ -192,10 +215,19 @@ Merci de confirmer ma commande.`;
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-heading font-bold mb-6 tracking-wide uppercase"
+            className="text-5xl md:text-7xl font-heading font-bold mb-2 tracking-wide uppercase"
           >
             SmartFix<span className="text-primary">.ci</span>
           </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="text-sm md:text-base font-bold tracking-[0.2em] text-primary uppercase mb-6"
+          >
+            Expertise Ivoirienne, Service International
+          </motion.p>
           
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -333,6 +365,60 @@ Merci de confirmer ma commande.`;
 
                   <Separator className="my-4" />
 
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="brand"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Marque</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="bg-slate-50">
+                                <SelectValue placeholder="Choisissez votre marque" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {brands.map((brand) => (
+                                <SelectItem key={brand} value={brand}>{brand}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="model"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Modèle / Série</FormLabel>
+                          {selectedBrand === "iPhone" ? (
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="bg-slate-50">
+                                  <SelectValue placeholder="Choisissez la série" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {iphoneModels.map((model) => (
+                                  <SelectItem key={model} value={model}>{model}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          ) : (
+                             <FormControl>
+                              <Input placeholder="Ex: Galaxy S21, Note 10..." {...field} className="bg-slate-50" />
+                            </FormControl>
+                          )}
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
                   <FormField
                     control={form.control}
                     name="repairType"
@@ -447,6 +533,38 @@ Merci de confirmer ma commande.`;
               </Form>
             </CardContent>
           </Card>
+
+          {/* Security Section */}
+          <div className="mt-12 p-6 bg-white rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center mb-4">
+              <ShieldCheck className="h-8 w-8 text-primary mr-3" />
+              <h3 className="text-2xl font-heading font-bold text-slate-900 uppercase">Sécurité & Confiance</h3>
+            </div>
+            <p className="text-slate-600 mb-4 font-medium">Chez SmartFix.ci, la sécurité de vos appareils est notre priorité.</p>
+            <ul className="space-y-3">
+              <li className="flex items-start text-slate-700">
+                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                Toutes les réparations sont réalisées par des techniciens qualifiés
+              </li>
+              <li className="flex items-start text-slate-700">
+                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                Aucun fichier, photo ou donnée personnelle n’est consulté
+              </li>
+              <li className="flex items-start text-slate-700">
+                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                Votre téléphone reste sous votre contrôle du début à la fin
+              </li>
+              <li className="flex items-start text-slate-700">
+                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                Nous utilisons des pièces de qualité testées
+              </li>
+              <li className="flex items-start text-slate-700">
+                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                Transparence totale du diagnostic à la réparation
+              </li>
+            </ul>
+            <p className="mt-4 text-sm text-slate-500 italic border-t pt-4">Votre confiance est notre engagement.</p>
+          </div>
         </div>
 
         {/* Right Column: Contact & Founder */}
