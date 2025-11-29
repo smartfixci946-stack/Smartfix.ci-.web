@@ -458,12 +458,19 @@ export default function HomePage() { // Renamed component
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
                   <h3 className="text-white font-bold text-2xl">Anon Lago Djaka Mathieu</h3>
-                  <p className="text-slate-300 text-sm">Technicien en électronique & micro-soudure</p>
+                  <p className="text-slate-300 text-sm">Technicien en électronique & spécialiste en micro-soudure</p>
                 </div>
               </div>
               <div className="p-6 space-y-4">
                 <p className="text-slate-600 leading-relaxed">
-                  Passionné par la technologie et la réparation mobile, il a créé SmartFix.ci pour offrir un service fiable, rapide et professionnel.
+                  Passionné par la technologie et la réparation mobile,
+                  Anon Lago Djaka Mathieu a fondé SmartFix.ci avec une vision simple :
+                  <br /><br />
+                  <span className="font-semibold text-slate-900">👉 Aider les Ivoiriens en offrant un service de réparation fiable, rapide et accessible à tous.</span>
+                  <br /><br />
+                  Après plusieurs années d’apprentissage, d’expérience et de pratique,
+                  il a décidé de mettre ses compétences au service du pays,
+                  pour permettre à chacun d’avoir un téléphone qui fonctionne parfaitement.
                 </p>
                 
                 <div className="space-y-3 mt-4">
@@ -474,21 +481,26 @@ export default function HomePage() { // Renamed component
                   <ul className="space-y-2 pl-2">
                     <li className="flex items-start text-slate-700 text-sm">
                       <span className="bg-slate-200 rounded-full p-1 mr-3 mt-0.5 shrink-0"></span>
-                      Rendre la réparation mobile accessible à tous
+                      Faciliter la vie des Ivoiriens
                     </li>
                     <li className="flex items-start text-slate-700 text-sm">
                       <span className="bg-slate-200 rounded-full p-1 mr-3 mt-0.5 shrink-0"></span>
-                      Service au bureau & à domicile
+                      Dépanner rapidement les appareils
                     </li>
                     <li className="flex items-start text-slate-700 text-sm">
                       <span className="bg-slate-200 rounded-full p-1 mr-3 mt-0.5 shrink-0"></span>
-                      Plateforme simple pour commander une réparation
+                      Apporter un service professionnel, même à domicile
+                    </li>
+                    <li className="flex items-start text-slate-700 text-sm">
+                      <span className="bg-slate-200 rounded-full p-1 mr-3 mt-0.5 shrink-0"></span>
+                      Permettre à tous d’avoir accès à la micro-soudure avancée
                     </li>
                   </ul>
                 </div>
 
                 <div className="mt-6 bg-slate-50 p-4 rounded-lg border-l-4 border-accent italic text-slate-600">
-                  “Servir avec professionnalisme, honnêteté et excellence. Chaque client mérite un téléphone qui fonctionne parfaitement.”
+                  “Je suis venu pour aider les Ivoiriens pour la réparation.
+                  Je travaille avec honnêteté, précision et respect du client.”
                 </div>
               </div>
             </div>
