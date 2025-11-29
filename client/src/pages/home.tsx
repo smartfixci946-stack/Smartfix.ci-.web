@@ -37,8 +37,8 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 
 // Assets
-import logoImage from "@assets/generated_images/logo_for_smartfix.ci_mobile_repair.png";
-import founderImage from "@assets/generated_images/portrait_of_the_founder_of_smartfix.ci.png";
+import logoImage from "@assets/smartfix-logo.jpg";
+import founderImage from "@assets/founder-photo.jpg";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Le nom est requis" }),
