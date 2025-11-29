@@ -466,7 +466,7 @@ Merci de confirmer ma commande.`;
                   </div>
                   <div>
                     <p className="text-sm text-slate-400 uppercase tracking-wider">Appel</p>
-                    <p className="text-xl font-bold">+225 07.14.93.74.84</p>
+                    <p className="text-xl font-bold">+2250714937484</p>
                   </div>
                 </div>
                 
@@ -476,7 +476,7 @@ Merci de confirmer ma commande.`;
                   </div>
                   <div>
                     <p className="text-sm text-slate-400 uppercase tracking-wider">WhatsApp</p>
-                    <p className="text-xl font-bold">+225 07.14.93.74.84</p>
+                    <p className="text-xl font-bold">+2250714937484</p>
                   </div>
                 </div>
 
